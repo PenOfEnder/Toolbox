@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------------------------------------------------------------
+   Escala clara — tokens literales de ~/DESIGN.md (Geist / Vercel)
+   --------------------------------------------------------------- */
+:root {
+  --canvas: #fafafa;
+  --elevated: #ffffff;
+  --soft: #f2f2f2;
+  --ink: #171717;
+  --body: #4d4d4d;
+  --mute: #8f8f8f;
+  --faint: #a1a1a1;
+  --hairline: #ebebeb;
+  --hairline-strong: #dcdcdc;
+  --link: #0070f3;
+  --link-deep: #0761d1;
+  --error: #ee0000;
+  --warning: #f5a623;
+
+  /* Niveles de elevación del DESIGN.md */
+  --shadow-whisper: 0px 1px 1px rgba(0, 0, 0, 0.04);
+  --shadow-float:
+    0px 2px 2px rgba(0, 0, 0, 0.02), 0px 8px 16px -4px rgba(0, 0, 0, 0.06);
+
+  --mesh-opacity: 0.55;
+  --checker: #e6e6e6;
+}
+
+/* ---------------------------------------------------------------
+   Escala oscura — misma estructura, valores invertidos al estilo
+   dark de vercel.com (borde a 8% blanco en vez de gris sólido)
+   --------------------------------------------------------------- */
+.dark {
+  --canvas: #0a0a0a;
+  --elevated: #141414;
+  --soft: #1a1a1a;
+  --ink: #fafafa;
+  --body: #a1a1a1;
+  --mute: #6f6f6f;
+  --faint: #555555;
+  --hairline: #262626;
+  --hairline-strong: #333333;
+  --link: #3291ff;
+  --link-deep: #0070f3;
+  --error: #e5484d;
+  --warning: #f5a623;
+
+  --shadow-whisper: 0px 1px 1px rgba(0, 0, 0, 0.4);
+  --shadow-float:
+    0px 2px 2px rgba(0, 0, 0, 0.3), 0px 8px 16px -4px rgba(0, 0, 0, 0.5);
+
+  --mesh-opacity: 0.32;
+  --checker: #1e1e1e;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-elevated: var(--elevated);
+  --color-soft: var(--soft);
+  --color-ink: var(--ink);
+  --color-body: var(--body);
+  --color-mute: var(--mute);
+  --color-faint: var(--faint);
+  --color-hairline: var(--hairline);
+  --color-hairline-strong: var(--hairline-strong);
+  --color-link: var(--link);
+  --color-link-deep: var(--link-deep);
+  --color-error: var(--error);
+  --color-warning: var(--warning);
+  --color-checker: var(--checker);
+
+  --font-sans: "Geist", Arial, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --shadow-whisper: var(--shadow-whisper);
+  --shadow-float: var(--shadow-float);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--canvas);
+  color: var(--body);
+  font-family: "Geist", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Display del DESIGN.md: tracking negativo, más fuerte cuanto más grande */
+.t-display {
+  font-weight: 600;
+  letter-spacing: -2.4px;
+  color: var(--ink);
+  line-height: 1.05;
+}
+.t-h-lg {
+  font-weight: 600;
+  letter-spacing: -1.28px;
+  color: var(--ink);
+  line-height: 1.25;
+}
+.t-h-md {
+  font-weight: 600;
+  letter-spacing: -0.4px;
+  color: var(--ink);
+  line-height: 1.4;
+}
+.t-label {
+  font-weight: 500;
+  letter-spacing: -0.28px;
+}
+
+/* Eyebrow mono en mayúsculas — la cabecera de spec-sheet de Vercel */
+.t-eyebrow {
+  font-family: "Geist Mono", ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+
+/* El único adorno del sistema: el mesh gradient, confinado al hero */
+.mesh {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--mesh-opacity);
+  background:
+    radial-gradient(ellipse 60% 50% at 15% 20%, #007cf0, transparent 65%),
+    radial-gradient(ellipse 50% 45% at 45% 5%, #00dfd8, transparent 60%),
+    radial-gradient(ellipse 55% 50% at 75% 25%, #7928ca, transparent 62%),
+    radial-gradient(ellipse 50% 45% at 92% 60%, #ff0080, transparent 60%),
+    radial-gradient(ellipse 45% 40% at 60% 85%, #f9cb28, transparent 58%);
+  filter: blur(48px);
+}
+
+/* Damero para previsualizar transparencia (PNG / SVG) */
+.checker {
+  background-image:
+    linear-gradient(45deg, var(--checker) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--checker) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--checker) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--checker) 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+}
+
+/* Barra de progreso: sin adornos, una línea de tinta */
+.progressbar {
+  height: 2px;
+  background: var(--ink);
+  transition: width 0.18s ease-out;
+}
+
+input[type="range"] {
+  accent-color: var(--ink);
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--canvas);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
